@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV - Jhoseep Jhoel Condori Banegas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f1117;
+      --surface: #181c27;
+      --border: #252b3b;
+      --accent: #4f8ef7;
+      --accent2: #7c5cfc;
+      --text: #e8eaf0;
+      --muted: #8892a4;
+      --card: #1a1f2e;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15,17,23,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+      height: 56px;
+    }
+    .nav-logo {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .85rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 5rem 2rem 3.5rem;
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+    }
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+      letter-spacing: -.02em;
+    }
+    .hero-text h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -.02em;
+      line-height: 1.2;
+    }
+    .hero-text .subtitle {
+      color: var(--muted);
+      font-size: .95rem;
+      margin-top: .35rem;
+    }
+    .hero-text .uni {
+      color: var(--muted);
+      font-size: .88rem;
+      margin-top: .2rem;
+    }
+    .hero-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .hero-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      font-size: .82rem;
+      color: var(--accent);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: .3rem .9rem;
+      transition: background .2s, border-color .2s;
+    }
+    .hero-links a:hover { background: var(--surface); border-color: var(--accent); }
+
+    /* MAIN */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 2rem 5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    /* SECTION */
+    section { display: flex; flex-direction: column; gap: 1.2rem; }
+    .section-title {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding-bottom: .6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* DATOS PERSONALES */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: .8rem 2rem;
+    }
+    .info-item { display: flex; flex-direction: column; gap: .15rem; }
+    .info-label { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+    .info-value { font-size: .92rem; font-weight: 500; }
+
+    /* TABLE */
+    .cv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .88rem;
+    }
+    .cv-table th {
+      text-align: left;
+      padding: .55rem .8rem;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+    .cv-table td {
+      padding: .65rem .8rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: top;
+    }
+    .cv-table tr:last-child td { border-bottom: none; }
+    .cv-table tr:hover td { background: var(--surface); }
+    .cv-table td strong { font-weight: 600; }
+
+    /* CURSOS */
+    .curso-list { display: flex; flex-direction: column; gap: .7rem; }
+    .curso-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: .85rem 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .curso-nombre { font-weight: 600; font-size: .9rem; }
+    .curso-inst { font-size: .8rem; color: var(--muted); margin-top: .15rem; }
+    .curso-año {
+      font-size: .75rem;
+      color: var(--accent);
+      font-weight: 600;
+      white-space: nowrap;
+      background: rgba(79,142,247,.12);
+      border-radius: 12px;
+      padding: .2rem .7rem;
+    }
+
+    /* IDIOMAS */
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: .7rem;
+    }
+    .lang-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: .75rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .lang-name { font-weight: 500; font-size: .9rem; }
+    .lang-level { font-size: .78rem; color: var(--muted); }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: .78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 0 1rem; }
+      .nav-links { gap: 1rem; }
+      .hero { flex-direction: column; gap: 1.5rem; padding: 3rem 1.2rem 2rem; }
+      main { padding: 0 1.2rem 4rem; }
+      .info-grid { grid-template-columns: 1fr; }
+      .lang-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">JJCB</span>
+  <ul class="nav-links">
+    <li><a href="#sobre-mi">Sobre mí</a></li>
+    <li><a href="#formacion">Formación</a></li>
+    <li><a href="#cursos">Cursos</a></li>
+    <li><a href="#idiomas">Idiomas</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="avatar">JJ</div>
+  <div class="hero-text">
+    <h1>Jhoseep Jhoel Condori Banegas</h1>
+    <p class="subtitle">Estudiante de Ingeniería Estadística e Informática</p>
+    <p class="uni">Universidad Nacional del Altiplano — Puno, Perú</p>
+    <div class="hero-links">
+      <a href="mailto:jhoseepjhoel10@gmail.com">✉ jhoseepjhoel10@gmail.com</a>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <!-- SOBRE MI -->
+  <section id="sobre-mi">
+    <h2 class="section-title">Datos Personales</h2>
+    <div class="info-grid">
+      <div class="info-item">
+        <span class="info-label">Nacionalidad</span>
+        <span class="info-value">Peruana</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Residencia</span>
+        <span class="info-value">Azangaro, Puno, Perú</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Correo electrónico</span>
+        <span class="info-value">jhoseepjhoel10@gmail.com</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Áreas de Interés</span>
+        <span class="info-value">Programación y Desarrollo Web</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMACION -->
+  <section id="formacion">
+    <h2 class="section-title">Formación Académica</h2>
+    <table class="cv-table">
+      <thead>
+        <tr>
+          <th>Grado / Nivel</th>
+          <th>Especialidad</th>
+          <th>Institución</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Estudiante Universitario</strong></td>
+          <td>Ingeniería Estadística e Informática</td>
+          <td>Universidad Nacional del Altiplano (Puno)</td>
+        </tr>
+        <tr>
+          <td><strong>Secundaria Completa</strong></td>
+          <td>Educación Secundaria</td>
+          <td>Institución Educativa — Puno, Perú</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- CURSOS -->
+  <section id="cursos">
+    <h2 class="section-title">Cursos y Certificaciones</h2>
+    <div class="curso-list">
+      <div class="curso-item">
+        <div>
+          <div class="curso-nombre">Introducción a Python para Ciencia de Datos</div>
+          <div class="curso-inst">Coursera / Universidad online</div>
+        </div>
+        <span class="curso-año">2025</span>
+      </div>
+      <div class="curso-item">
+        <div>
+          <div class="curso-nombre">Análisis Estadístico con Excel Avanzado</div>
+          <div class="curso-inst">Capacitación Universitaria — UNA Puno</div>
+        </div>
+        <span class="curso-año">2025</span>
+      </div>
+      <div class="curso-item">
+        <div>
+          <div class="curso-nombre">Fundamentos de Machine Learning</div>
+          <div class="curso-inst">Google Digital Academy</div>
+        </div>
+        <span class="curso-año">2026</span>
+      </div>
+      <div class="curso-item">
+        <div>
+          <div class="curso-nombre">Econometría Aplicada con EViews</div>
+          <div class="curso-inst">Curso interno — Facultad de Ingeniería Estadística e Informática</div>
+        </div>
+        <span class="curso-año">2026</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDIOMAS -->
+  <section id="idiomas">
+    <h2 class="section-title">Idiomas</h2>
+    <div class="lang-grid">
+      <div class="lang-item">
+        <span class="lang-name">Español</span>
+        <span class="lang-level">Nativo</span>
+      </div>
+      <div class="lang-item">
+        <span class="lang-name">Quechua</span>
+        <span class="lang-level">Avanzado</span>
+      </div>
+      <div class="lang-item">
+        <span class="lang-name">Aymara</span>
+        <span class="lang-level">Avanzado</span>
+      </div>
+      <div class="lang-item">
+        <span class="lang-name">Inglés</span>
+        <span class="lang-level">Básico / Intermedio</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Currículum Vitae — Jhoseep Jhoel Condori Banegas | Universidad Nacional del Altiplano, Puno, Perú
+</footer>
+
+</body>
+</html>
